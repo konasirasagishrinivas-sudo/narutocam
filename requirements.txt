@@ -1,0 +1,7 @@
+opencv-python
+mediapipe
+flask
+numpy
+pyvirtualcam
+PyQt6
+pyinstaller

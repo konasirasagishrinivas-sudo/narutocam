@@ -1,0 +1,458 @@
+﻿:root {
+    color-scheme: dark;
+    --bg: #07090f;
+    --bg-soft: #121826;
+    --surface: rgba(255, 255, 255, 0.08);
+    --surface-strong: rgba(255, 255, 255, 0.14);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #ebf2ff;
+    --muted: #96a0c1;
+    --accent: #42c6ff;
+    --accent-soft: #5a91ff;
+    --danger: #ff6b72;
+    --radius: 24px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    background: radial-gradient(circle at 20% 10%, rgba(66, 198, 255, 0.12), transparent 18%),
+                radial-gradient(circle at 80% 20%, rgba(255, 95, 114, 0.11), transparent 14%),
+                linear-gradient(180deg, #101421 0%, #080a11 100%);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.04), transparent 20%),
+                      radial-gradient(circle at 15% 80%, rgba(66, 198, 255, 0.05), transparent 14%);
+    pointer-events: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button, select {
+    font: inherit;
+}
+
+.glass-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3.5rem;
+    background: rgba(10, 12, 18, 0.75);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-mark {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(66, 198, 255, 0.35), rgba(255, 95, 114, 0.22));
+    color: #f7fbff;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.logo {
+    font-size: 1.15rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 0.8rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.nav-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-btn.active {
+    color: #fff;
+    background: rgba(66, 198, 255, 0.16);
+    box-shadow: 0 0 0 1px rgba(66, 198, 255, 0.14);
+}
+
+.container {
+    width: min(1400px, calc(100% - 4rem));
+    margin: 2rem auto 3rem;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.app-section {
+    display: none;
+    gap: 1.5rem;
+}
+
+.app-section.active {
+    display: grid;
+}
+
+.section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+}
+
+.section-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 40%);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(1.7rem, 2.2vw, 2.6rem);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.grid-panel {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.arena-panel,
+.dojo-panel {
+    grid-template-columns: 1.7fr 1fr;
+}
+
+.video-wrapper {
+    position: relative;
+    min-height: 420px;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: radial-gradient(circle at top left, rgba(66, 198, 255, 0.12), transparent 34%),
+                radial-gradient(circle at 80% 20%, rgba(255, 95, 114, 0.10), transparent 25%),
+                #0d1220;
+}
+
+.video-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.live-pill {
+    border-radius: 999px;
+    background: rgba(255, 95, 114, 0.15);
+    color: #ff9ea6;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.65rem 1rem;
+    align-self: start;
+}
+
+.status-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.status-group {
+    margin-bottom: 1.5rem;
+}
+
+.status-label {
+    display: inline-flex;
+    background: rgba(66, 198, 255, 0.16);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0.5rem 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    margin-bottom: 1rem;
+}
+
+.status-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.library-intro {
+    grid-column: 1 / -1;
+}
+
+.jutsu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+}
+
+.jutsu-card {
+    padding: 1.5rem;
+    border-radius: 28px;
+    display: grid;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.jutsu-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+}
+
+.jutsu-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 54px;
+    height: 30px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch .slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.toggle-switch .slider::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    top: 4px;
+    left: 4px;
+    border-radius: 50%;
+    background: #f8fbff;
+    transition: transform 0.3s ease;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked + .slider {
+    background: linear-gradient(135deg, rgba(66, 198, 255, 0.75), rgba(15, 124, 255, 0.65));
+}
+
+.toggle-switch input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+.glow-btn {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #42c6ff 0%, #5a91ff 100%);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 18px 45px rgba(66, 198, 255, 0.22);
+}
+
+.glow-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 24px 55px rgba(66, 198, 255, 0.28);
+}
+
+.glass-select {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    appearance: none;
+}
+
+.training-controls {
+    display: grid;
+    gap: 1rem;
+}
+
+.form-group label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.status-msg {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.vcam-toggle {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.vcam-status {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+.video-header {
+    margin-bottom: 1.2rem;
+}
+
+.dojo-wrapper {
+    min-height: 360px;
+}
+
+@media (max-width: 1080px) {
+    .glass-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.25rem 2rem;
+    }
+
+    .container {
+        width: min(100%, calc(100% - 2rem));
+    }
+
+    .arena-panel,
+    .dojo-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .video-wrapper {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .nav-btn {
+        flex: 1 1 30%;
+        text-align: center;
+    }
+
+    .section-card {
+        padding: 1.5rem;
+    }
+
+    .video-wrapper {
+        min-height: 260px;
+    }
+}

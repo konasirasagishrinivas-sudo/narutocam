@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d17">
+    <title>NarutoCam | Shinobi Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="brand">
+            <span class="brand-mark">忍</span>
+            <div>
+                <div class="logo">NARUTOCAM</div>
+                <p class="tagline">Live hand-sign tracking for shinobi training</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <button onclick="showSection('arena', this)" class="nav-btn active">ARENA</button>
+            <button onclick="showSection('library', this)" class="nav-btn">LIBRARY</button>
+            <button onclick="showSection('dojo', this)" class="nav-btn">DOJO</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="arena" class="app-section active">
+            <div class="grid-panel arena-panel">
+                <div class="glass-card section-card arena-card">
+                    <div class="section-header">
+                        <div>
+                            <span class="eyebrow">ARENA</span>
+                            <h1>Live Shinobi Feed</h1>
+                            <p>Stay in sync with your hand seals and watch your jutsu combo progress in real time.</p>
+                        </div>
+                        <div class="live-pill">LIVE</div>
+                    </div>
+                    <div class="video-wrapper">
+                        <img id="videoFeed" src="{{ url_for('video_feed') }}" alt="Live Feed">
+                    </div>
+                </div>
+                <div class="glass-card section-card status-card">
+                    <div class="status-group">
+                        <span class="status-label">Practice Mode</span>
+                        <p>Use the arena to train your sequences, review detected signs, and unleash jutsu effects.</p>
+                    </div>
+                    <div class="status-chips">
+                        <span class="chip">Hand tracking</span>
+                        <span class="chip">Face tracking</span>
+                        <span class="chip">Live detection</span>
+                        <span class="chip">Combo buffer</span>
+                    </div>
+                    <div class="vcam-toggle">
+                        <span class="status-label">Virtual Camera</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="vcamToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span id="vcamStatus" class="vcam-status">ON</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="library" class="app-section">
+            <div class="glass-card section-card library-intro">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">LIBRARY</span>
+                        <h1>Jutsu Archive</h1>
+                        <p>Toggle each jutsu on or off to customize which effects appear during your training.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="jutsuGrid" class="jutsu-grid"></div>
+        </section>
+
+        <section id="dojo" class="app-section">
+            <div class="grid-panel dojo-panel">
+                <div class="glass-card section-card dojo-controls">
+                    <div class="section-header">
+                        <div>
+                            <span class="eyebrow">DOJO</span>
+                            <h1>Sign Sealing</h1>
+                            <p>Record new signs and sharpen the machine learning model with calm, precise motions.</p>
+                        </div>
+                    </div>
+                    <div class="training-controls">
+                        <div class="form-group">
+                            <label for="signSelector">Select sign</label>
+                            <select id="signSelector" class="glass-select">
+                                <option value="" disabled selected>Loading...</option>
+                            </select>
+                        </div>
+                        <button id="sealBtn" class="glow-btn">SEAL SIGN</button>
+                    </div>
+                    <div id="statusUpdate" class="status-msg">Ready to record a sign.</div>
+                </div>
+                <div class="glass-card section-card dojo-video-card">
+                    <div class="video-header">
+                        <span class="eyebrow">DOJO PREVIEW</span>
+                        <p>Watch your form and timing as the app scans each gesture.</p>
+                    </div>
+                    <div class="video-wrapper dojo-wrapper">
+                        <img id="dojoVideoFeed" src="{{ url_for('video_feed') }}" alt="Dojo Live Feed">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
